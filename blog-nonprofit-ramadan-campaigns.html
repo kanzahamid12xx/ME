@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Running Zakat and Qurbani Campaigns Without Sounding Like a Telethon | Kanza Hamid</title>
+<meta name="description" content="Notes on planning zakat and Qurbani cause marketing campaigns around religious calendars, and writing urgency without losing dignity.">
+<link rel="canonical" href="https://kanzahamid.com/blog-nonprofit-ramadan-campaigns.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0B;
+  --bg-card:#141416;
+  --fg:#F4F3EF;
+  --fg-dim:#94938E;
+  --blue:#3B5BFF;
+  --blue-soft:rgba(59,91,255,.14);
+  --line:rgba(244,243,239,.13);
+  --paper:#F0EFEA;
+  --ink:#0A0A0B;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg); color:var(--fg); font-family:'Inter',sans-serif; overflow-x:hidden; cursor:none;}
+::selection{background:var(--blue); color:#fff;}
+a{color:inherit; text-decoration:none;}
+img{max-width:100%; display:block;}
+.wrap{max-width:1320px; margin:0 auto; padding:0 48px;}
+h1,h2,h3{font-family:'Archivo',sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:-0.02em; line-height:0.94;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+.eyebrow{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--blue);}
+
+.cursor{position:fixed; top:0; left:0; width:8px; height:8px; border-radius:50%; background:var(--fg); pointer-events:none; z-index:999; transform:translate(-50%,-50%); transition:width .25s,height .25s,background .25s,border .25s; mix-blend-mode:difference;}
+.cursor.big{width:64px; height:64px; background:transparent; border:1px solid var(--fg);}
+@media (hover:none),(pointer:coarse){.cursor{display:none;} body{cursor:auto;}}
+
+nav{position:fixed; top:0; left:0; right:0; z-index:100; display:flex; justify-content:space-between; align-items:center; padding:22px 48px; backdrop-filter:blur(6px); background:rgba(10,10,11,.55); border-bottom:1px solid var(--line);}
+.nav-mark{font-family:'Archivo',sans-serif; font-weight:800; text-transform:uppercase; font-size:15px; letter-spacing:.02em;}
+.nav-links{display:flex; gap:26px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;}
+.nav-links a{position:relative; padding-bottom:3px;}
+.nav-links a::before{content:"→ "; opacity:0; transition:opacity .25s; color:var(--blue);}
+.nav-links a:hover::before{opacity:1;}
+@media (max-width:1000px){.nav-links{display:none;}}
+
+.hero{min-height:96vh; display:flex; flex-direction:column; justify-content:center; position:relative; padding-top:120px; padding-bottom:50px;}
+.hero::before{content:""; position:absolute; inset:0; z-index:-1; opacity:.55; background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:64px 64px; mask-image:radial-gradient(circle at 70% 30%, rgba(0,0,0,.9), transparent 60%);}
+.kicker{display:flex; align-items:center; gap:10px; margin-bottom:20px;}
+.kicker .dot{width:7px; height:7px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 5px var(--blue-soft); animation:pulse 2s infinite;}
+@keyframes pulse{50%{opacity:.4;}}
+.hero h1{font-size:clamp(52px,10vw,150px);}
+.hero h1 .line{display:block; overflow:hidden;}
+.hero h1 .line span{display:inline-block; transform:translateY(110%); transition:transform .9s cubic-bezier(.16,1,.3,1);}
+.hero h1 .line:nth-child(2) span{color:var(--blue);}
+.hero.loaded h1 .line span{transform:translateY(0);}
+.hero-row{display:flex; justify-content:space-between; align-items:flex-end; margin-top:32px; gap:40px; flex-wrap:wrap;}
+.hero-sub{max-width:520px; font-size:16.5px; line-height:1.6; color:var(--fg-dim);}
+.hero-meta{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--fg-dim); text-align:right; line-height:1.8;}
+.scroll-cue{position:absolute; bottom:26px; left:48px; display:flex; align-items:center; gap:10px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; color:var(--fg-dim);}
+.scroll-cue .bar{width:1px; height:24px; background:var(--line); position:relative; overflow:hidden;}
+.scroll-cue .bar::after{content:""; position:absolute; top:-100%; left:0; width:100%; height:100%; background:var(--blue); animation:dropdown 1.6s ease-in-out infinite;}
+@keyframes dropdown{50%{top:100%;} 100%{top:100%;}}
+
+.ticker-band{background:var(--blue); color:#0A0A0B; overflow:hidden; white-space:nowrap; padding:13px 0;}
+.ticker-track{display:inline-flex; animation:tick 26s linear infinite;}
+.ticker-track span{font-family:'Archivo',sans-serif; font-weight:800; text-transform:uppercase; font-size:13.5px; letter-spacing:.03em; padding:0 28px;}
+@keyframes tick{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+section{padding:110px 0;}
+.section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:52px; gap:24px; padding-bottom:24px; border-bottom:1px solid var(--line);}
+.section-head h2{font-size:clamp(30px,5vw,50px);}
+.section-head .tag{font-size:13.5px; color:var(--fg-dim); max-width:320px; text-align:right; font-family:'Inter';}
+
+.metrics-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+.tile{background:var(--bg-card); padding:30px 24px; min-height:180px; display:flex; flex-direction:column; justify-content:space-between;}
+.tile .lbl{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.1em; color:var(--fg-dim); text-transform:uppercase;}
+.tile .num{font-family:'Archivo',sans-serif; font-weight:900; font-size:42px;}
+.tile .num .unit{color:var(--blue);}
+.tile svg{width:100%; height:32px;}
+.metrics-note{margin-top:20px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--fg-dim);}
+
+.about{display:grid; grid-template-columns:0.9fr 1.4fr; gap:66px;}
+.about-quote{font-family:'Archivo',sans-serif; font-weight:700; text-transform:none; font-size:clamp(21px,3vw,29px); line-height:1.26; letter-spacing:-0.01em;}
+.about-quote .hl{color:var(--blue);}
+.about p{font-size:15.5px; line-height:1.75; color:var(--fg-dim); margin-top:20px; max-width:600px;}
+.facts{display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:36px; font-family:'IBM Plex Mono',monospace;}
+.fact dt{font-size:10px; letter-spacing:.1em; color:var(--blue); margin-bottom:6px; text-transform:uppercase;}
+.fact dd{font-size:13.5px;}
+
+.cap-list{border-top:1px solid var(--line);}
+.cap-row{display:grid; grid-template-columns:56px 1.1fr 2fr; gap:22px; padding:26px 0; border-bottom:1px solid var(--line); align-items:center; transition:background .3s;}
+.cap-row:hover{background:var(--blue-soft);}
+.cap-num{font-family:'IBM Plex Mono',monospace; color:var(--blue); font-size:12.5px;}
+.cap-name{font-family:'Archivo',sans-serif; font-weight:800; font-size:20px; text-transform:uppercase;}
+.cap-desc{font-size:14px; color:var(--fg-dim); line-height:1.6;}
+
+/* CASE STUDIES */
+.cases{background:var(--paper); color:var(--ink);}
+.cases .section-head{border-color:rgba(10,10,11,.15);}
+.cases .tag{color:#5A5952;}
+.case{display:grid; grid-template-columns:260px 1fr; gap:46px; padding:56px 0; border-bottom:1px solid rgba(10,10,11,.15);}
+.case:first-child{padding-top:0;}
+.case-side{position:sticky; top:110px; align-self:start;}
+.case-idx{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--blue); margin-bottom:8px;}
+.case-cat{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.1em; color:var(--blue); text-transform:uppercase;}
+.case-title{font-family:'Archivo',sans-serif; font-weight:900; font-size:30px; text-transform:uppercase; margin-top:8px; line-height:1.05;}
+.case-chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:18px;}
+.chip{font-family:'IBM Plex Mono',monospace; font-size:10px; border:1px solid rgba(10,10,11,.25); padding:5px 10px; border-radius:20px;}
+.case-body h4{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin-bottom:7px; margin-top:20px;}
+.case-body h4:first-child{margin-top:0;}
+.case-body p{font-size:15px; line-height:1.7; max-width:640px; color:#2B2A26;}
+.nda-line{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#8A887F; margin-top:8px;}
+.case-media{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:24px; max-width:680px;}
+.case-media img{width:100%; height:150px; object-fit:cover; border:1px solid rgba(10,10,11,.18); filter:grayscale(15%); transition:filter .3s;}
+.case-media img:hover{filter:grayscale(0);}
+.case-media.two{grid-template-columns:repeat(2,1fr);}
+.case-media.two img{height:200px;}
+.case-media.one{grid-template-columns:1fr;}
+.case-media.one img{height:auto; max-height:340px;}
+
+/* GALLERIES */
+.gallery-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line); border:1px solid var(--line);}
+#gallery .gallery-grid .gallery-item:last-child{grid-column:1/-1;}
+.gallery-item{background:var(--bg-card); position:relative; overflow:hidden;}
+.gallery-item img{width:100%; height:260px; object-fit:cover; filter:grayscale(25%); transition:filter .4s,transform .4s;}
+.gallery-item:hover img{filter:grayscale(0); transform:scale(1.04);}
+.gallery-cap{position:absolute; bottom:0; left:0; right:0; padding:14px 16px; background:linear-gradient(transparent,rgba(0,0,0,.75)); font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase;}
+
+/* BRANDS GRID (replaces roster) */
+.brand-cats{display:grid; grid-template-columns:repeat(2,1fr); gap:44px;}
+.brand-cat-title{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.1em; color:var(--blue); text-transform:uppercase; margin-bottom:16px; border-bottom:1px solid var(--line); padding-bottom:12px;}
+.brand-cat ul{list-style:none;}
+.brand-cat li{font-family:'Archivo',sans-serif; font-weight:700; font-size:19px; text-transform:uppercase; padding:12px 0; border-bottom:1px solid var(--line);}
+
+/* COPYWRITING */
+.copy-panel{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:start;}
+.copy-sample{border:1px solid var(--line); padding:30px; background:var(--bg-card);}
+.copy-sample .tagline{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--blue); letter-spacing:.1em; text-transform:uppercase; margin-bottom:14px;}
+.copy-sample p{font-family:'Archivo',sans-serif; font-size:18px; line-height:1.4; text-transform:none; font-weight:700;}
+.copy-sample .excerpt{margin-top:16px; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--fg-dim); text-transform:none; font-weight:400;}
+
+.tl{border-top:1px solid var(--line);}
+.tl-row{display:grid; grid-template-columns:110px 1fr auto; gap:20px; padding:22px 0; border-bottom:1px solid var(--line); align-items:baseline;}
+.tl-date{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--blue);}
+.tl-role{font-size:14.5px;}
+.tl-role span{color:var(--fg-dim); font-size:12.5px; display:block; margin-top:2px; font-family:'IBM Plex Mono',monospace;}
+.tl-loc{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--fg-dim); text-align:right;}
+
+.contact{background:var(--blue); color:#0A0A0B; text-align:center; padding:110px 40px; position:relative;}
+.contact h2{font-size:clamp(38px,8vw,100px);}
+.magnetic-wrap{margin-top:40px; display:flex; justify-content:center;}
+.magnetic{position:relative; display:inline-flex; align-items:center; gap:10px; padding:19px 38px; border:2px solid #0A0A0B; border-radius:100px; font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; overflow:hidden; transition:transform .15s ease;}
+.magnetic:hover{background:#0A0A0B; color:var(--blue);}
+.contact-links{display:flex; justify-content:center; gap:30px; margin-top:32px; font-family:'IBM Plex Mono',monospace; font-size:12px; flex-wrap:wrap;}
+.contact-links a{border-bottom:1px solid rgba(10,10,11,.4);}
+.contact-links a:hover{border-color:#0A0A0B;}
+
+footer{padding:28px 0; display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--fg-dim);}
+
+.reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+@media (max-width:960px){
+  .wrap{padding:0 20px;}
+  nav{padding:18px 20px;}
+  .about{grid-template-columns:1fr;}
+  .metrics-grid{grid-template-columns:repeat(2,1fr);}
+  .cap-row{grid-template-columns:32px 1fr;}
+  .cap-desc{grid-column:1/-1;}
+  .case{grid-template-columns:1fr; gap:18px;}
+  .case-side{position:static;}
+  .case-media{grid-template-columns:repeat(2,1fr);}
+  .gallery-grid{grid-template-columns:1fr 1fr;}
+  .brand-cats{grid-template-columns:1fr;}
+  .copy-panel{grid-template-columns:1fr !important;}
+  .tl-row{grid-template-columns:1fr; gap:2px;}
+  .tl-loc{text-align:left;}
+  section{padding:70px 0;}
+}
+</style>
+
+<style>
+.post-wrap{max-width:720px;}
+.post-body h2{font-size:26px; margin:44px 0 16px;}
+.post-body p{font-size:16.5px; line-height:1.75; color:var(--fg-dim); margin-bottom:20px;}
+.post-body ul{margin:0 0 20px 22px; color:var(--fg-dim); font-size:16.5px; line-height:1.75;}
+.post-meta{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--blue); letter-spacing:.08em; text-transform:uppercase; margin-bottom:18px;}
+.post-back{display:inline-block; margin-top:50px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--blue);}
+</style>
+
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <div class="nav-mark"><a href="Portfolio%20-%20Kanza%20Hamid.html">Kanza Hamid</a></div>
+  <div class="nav-links">
+    <a href="Portfolio%20-%20Kanza%20Hamid.html#metrics">Numbers</a>
+    <a href="Portfolio%20-%20Kanza%20Hamid.html#cases">Cases</a>
+    <a href="blog.html">Blog</a>
+    <a href="Portfolio%20-%20Kanza%20Hamid.html#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero wrap" id="hero" style="min-height:42vh; padding-bottom:20px;">
+  <div class="post-meta">2026 · Non-Profit Media</div>
+  <h1 style="font-size:clamp(34px,6vw,64px);">Running Zakat and Qurbani Campaigns Without Sounding Like a Telethon</h1>
+  <p class="hero-sub" style="margin-top:18px;">Cause marketing has a timing problem and a tone problem. Notes on planning around religious calendars and writing urgency without losing dignity.</p>
+</header>
+
+<section class="wrap post-wrap">
+  <div class="post-body reveal">
+    
+<p>Zakat and Qurbani campaigns run on a religious calendar, not a marketing one, and that changes how far ahead you actually need to plan. Waiting until the week of Ramadan or the Best 10 Days to start creative is already too late.</p>
+<h2>The timing problem</h2>
+<p>Donor intent spikes hard around specific windows: the last ten nights of Ramadan, the days before Eid al-Adha, and emergency appeals tied to current events. A content calendar that treats these like any other seasonal promotion misses the actual behavior driving the donation.</p>
+<h2>The tone problem</h2>
+<p>Urgency and dignity usually get treated as opposites in cause marketing. Countdown language ("time is running out") next to imagery of people in crisis can tip into exploitative fast if you're not careful about what's doing the emotional work: the clock, or the person.</p>
+<p>The fix isn't softer copy. It's being specific. "One family. One act." says more than a generic plea, because it gives the donor something concrete to picture doing, not just something to feel bad about.</p>
+<h2>What I actually plan around</h2>
+<ul>
+<li>The religious calendar first, the campaign calendar second</li>
+<li>Clear giving tiers, so the ask is a decision, not a guess</li>
+<li>Creative that names the specific act (a Qurbani, a water well, a food pack), not just "donate now"</li>
+</ul>
+<p>Cause marketing works when the urgency is real and the tone respects the people it's about. Those two things aren't in tension if the campaign is planned early enough to get both right.</p>
+
+    <a class="post-back" href="blog.html">← Back to Blog</a>
+  </div>
+</section>
+
+<footer class="wrap"><span>© 2026 Kanza Hamid</span><span>Lahore, Pakistan</span></footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  window.addEventListener('mousemove', e=>{cursor.style.left=e.clientX+'px'; cursor.style.top=e.clientY+'px';});
+  document.querySelectorAll('a').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cursor.classList.add('big'));
+    el.addEventListener('mouseleave',()=>cursor.classList.remove('big'));
+  });
+  requestAnimationFrame(()=>document.getElementById('hero').classList.add('loaded'));
+  const obs = new IntersectionObserver(entries=>{entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('in'); });},{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
